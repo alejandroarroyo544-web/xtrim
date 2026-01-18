@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xtrim | Planes de Internet Fibra Óptica 🚀</title>
+
+  <style>
+    :root {
+      --color-morado: #6a1b9a;
+      --color-amarillo: #ffd60a;
+      --color-amarillo-dark: #fbc02d;
+      --color-verde: #25d366;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      color: #fff;
+      background: var(--color-morado);
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255, 214, 10, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 40px
+      );
+      pointer-events: none;
+      z-index: -1;
+      animation: moveBackground 20s linear infinite;
+    }
+
+    @keyframes moveBackground {
+      from { background-position: 0 0; }
+      to { background-position: 0 1000px; }
+    }
+
+    header {
+      background: transparent;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logos { display: flex; align-items: center; gap: 15px; justify-content: center; margin-bottom: 15px; }
+    .logo-principal { height: 50px; padding: 8px; border-radius: 12px; border: 3px solid var(--color-amarillo-dark); background: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+    .logo-secundario { height: 60px; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3)); }
+
+    /* TITULO MEJORADO Y PROFESIONAL */
+    .titulo-principal { 
+      font-size: 1.8rem; 
+      font-weight: 900; 
+      margin: 0; 
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      background: linear-gradient(to bottom, #ffffff 30%, var(--color-amarillo) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+    }
+
+    .subtitulo-principal {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.9);
+      margin-top: 5px;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    .asesoria-top {
+      background: var(--color-amarillo);
+      color: var(--color-morado);
+      padding: 12px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin: 5px 0 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      text-transform: uppercase;
+    }
+
+    .banner-container { 
+        position: relative;
+        width: 100%; 
+        aspect-ratio: 16 / 9; 
+        max-height: 400px; 
+        overflow: hidden;
+        border-bottom: 4px solid var(--color-amarillo);
+        background: #000;
+    }
+    .banner-img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        opacity: 0;
+        transition: opacity 0.8s ease-in-out;
+    }
+    .banner-img.active { opacity: 1; }
+
+    .plans-container {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 0 15px;
+    }
+
+    .plan-card {
+      background: rgba(235, 235, 235, 0.98);
+      color: #000;
+      border-radius: 30px;
+      padding: 30px 20px 20px;
+      margin-bottom: 40px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      border-top: 8px solid var(--color-amarillo-dark);
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .plan-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+    }
+
+    .price-circle {
+      position: absolute;
+      top: -25px;
+      right: 15px;
+      background: var(--color-amarillo);
+      color: var(--color-morado);
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      border: 4px solid var(--color-morado);
+      z-index: 10;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      line-height: 1;
+    }
+    .price-circle span { font-size: 0.6rem; margin-top: 2px; display: block; font-weight: 700; }
+
+    .plan-title { font-size: 16px; font-weight: 700; color: #666; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
+    .speed { font-size: 42px; font-weight: 900; color: var(--color-morado); margin: 0px 0 15px; line-height: 1; }
+    
+    .highlight {
+      background: linear-gradient(90deg, #6a1b9a, #9c27b0);
+      color: #fff;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 800;
+      text-align: center;
+      font-size: 0.9rem;
+      margin: 15px 0;
+      box-shadow: 0 4px 10px rgba(106, 27, 154, 0.2);
+    }
+
+    .resalte-instalacion {
+      background: var(--color-verde);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 900;
+      text-align: center;
+      padding: 10px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      animation: shake 3s infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50% { transform: translateX(-2px); }
+      20%, 40%, 60% { transform: translateX(2px); }
+    }
+
+    .cards-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .card {
+      background: #f8f9fa;
+      border: 1px solid #eee;
+      color: #333;
+      flex: 1;
+      padding: 15px 5px;
+      border-radius: 15px;
+      position: relative;
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .card:hover { background: #fff1b8; }
+
+    .card h3 { color: var(--color-morado); font-size: 10px; margin: 12px 0 8px; text-transform: uppercase; font-weight: 800; }
+    .card li { font-size: 9px; line-height: 1.2; list-style: none; margin-bottom: 5px; font-weight: 600; }
+
+    .card-icon {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 28px;
+      background: var(--color-morado);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn-lo-quiero {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #6a1b9a 0%, #4a148c 100%);
+      color: #fff;
+      text-align: center;
+      padding: 16px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-top: 15px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(106, 27, 154, 0.3);
+      transition: all 0.3s;
+    }
+    .btn-lo-quiero:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+    .restricciones { font-size: 0.7rem; color: #999; margin-top: 10px; text-align: center; display: block; font-style: italic; }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      color: #000;
+      margin: 60px 15px 100px;
+      padding: 30px;
+      border-radius: 30px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      border: 2px solid var(--color-amarillo);
+    }
+
+    .form-container h2 { color: var(--color-morado); text-align: center; font-size: 1.6rem; margin-top: 0; font-weight: 800; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; color: #444; }
+    .form-group input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      box-sizing: border-box;
+      font-size: 1rem;
+      margin-bottom: 20px;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus { border-color: var(--color-morado); outline: none; }
+
+    .btn-enviar {
+      width: 100%;
+      padding: 18px;
+      background: var(--color-verde);
+      color: #fff;
+      border: none;
+      border-radius: 15px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .whatsapp-float { 
+        position: fixed; 
+        bottom: 20px; 
+        right: 20px; 
+        background: var(--color-verde); 
+        width: 60px; height: 60px; 
+        border-radius: 50%; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        z-index: 999; 
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+        40% {transform: translateY(-20px);}
+        60% {transform: translateY(-10px);}
+    }
+
+    .essential-card {
+        margin: 15px auto;
+        padding: 15px;
+        background: linear-gradient(135deg, #ff9800, #ff5722);
+        color: #fff;
+        font-weight: 700;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(255, 87, 34, 0.3);
+    }
+
+    @media (min-width: 769px) {
+      .titulo-principal { font-size: 3.5rem; }
+      .subtitulo-principal { font-size: 1.2rem; }
+      .card h3 { font-size: 12px; }
+      .card li { font-size: 11px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logos">
+    <img src="Xtrim/Logo-morado.png" alt="Logo Xtrim" class="logo-principal">
+    <img src="https://pngimg.com/uploads/laptop/laptop_PNG5930.png" alt="Laptop" class="logo-secundario">
+  </div>
+  <h1 class="titulo-principal">Fibra Óptica Xtrim</h1>
+  <p class="subtitulo-principal">Navega a la máxima velocidad</p>
+</header>
+
+<div class="asesoria-top">⚡ OFERTAS EXCLUSIVAS POR TIEMPO LIMITADO</div>
+
+<div class="banner-container">
+  <img src="Xtrim/CC.jpeg" class="banner-img active">
+  <img src="Xtrim/mini-Banners-wifi-600x200.png.png" class="banner-img">
+  <img src="Xtrim\1741297581986.jfif" class="banner-img">
+  <img src="Xtrim/images (1).png" class="banner-img">
+</div>
+
+<div class="plans-container">
+
+    <div class="plan-card">
+        <div class="price-circle">$19,13 <span>+impuestos</span></div>
+        <p class="plan-title">Plan ESSENTIAL</p>
+        <h2 class="speed">200 MEGAS</h2>
+        <div class="resalte-instalacion">
+            <span>✔</span> INSTALACIÓN GRATIS
+        </div>
+
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">⭐</div>
+                <h3>Beneficios</h3>
+                <li>✔ Instalación gratis</li>
+                <li>✔ Soporte 24/7</li>
+            </div>
+            <div class="card">
+                <div class="card-icon">💳</div>
+                <h3>Tarjetas</h3>
+                <li><strong>Sin impuesto</strong></li>
+                <li>$19,13</li>
+                <li><strong>Con impuestos</strong></li>
+                <li>$22,00</li>
+            </div>
+            <div class="card">
+                <div class="card-icon">💵</div>
+                <h3>OTRAS FORMAS DE PAGO</h3>
+                <li><strong>Sin impuesto</strong></li>
+                <li>$19,13</li>
+                <li><strong>Con impuestos</strong></li>
+                <li>$22,00</li>
+            </div>
+        </div>
+        <button class="btn-lo-quiero" onclick="pedirPlan('Plan Essential 200 Megas')">¡LO QUIERO!</button>
+        <span class="restricciones">*Aplican restricciones</span>
+    </div>
+
+    <div class="plan-card">
+        <div class="price-circle">$19,13 <span>POR 3 MESES</span><span>+imp</span></div>
+        <p class="plan-title">Plan ESSENTIAL 2</p>
+        <h2 class="speed">200 MEGAS</h2>
+        <div class="highlight">INCLUYE ZAPPING + 50 CANALES</div>
+        <div class="resalte-instalacion"><span>✔</span> INSTALACIÓN GRATIS</div>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">⭐</div>
+                <h3>Beneficios</h3>
+                <li>✔ Router adicional sin costo</li>
+                <li>✔ Soporte 24/7</li>
+            </div>
+            <div class="card">
+                <div class="card-icon">💳</div>
+                <h3>Tarjetas</h3>
+                <li><strong>Sin impuesto</strong></li>
+                <li>$19,13</li>
+                <li><strong>Con impuestos</strong></li>
+                <li>$22,00</li>
+            </div>
+            <div class="card">
+                <div class="card-icon">💵</div>
+                <h3>OTRAS FORMAS DE PAGO</h3>
+                <li><strong>Sin impuesto</strong></li>
+                <li>$20,23 (Mes 1-3)</li>
+                <li>$28,90 (Mes 4+)</li>
+            </div>
+        </div>
+        <button class="btn-lo-quiero" onclick="pedirPlan('Plan Essential 2 - 200 Megas')">¡LO QUIERO!</button>
+        <span class="restricciones">*Aplican restricciones</span>
+    </div>
+
+    <div class="plan-card">
+        <div class="price-circle">$13,10 <span>POR 6 MESES</span><span>+imp</span></div>
+        <p class="plan-title">Plan ADVANCE</p>
+        <h2 class="speed">400 MEGAS</h2>
+        <div class="highlight">INCLUYE ZAPPING + 50 CANALES</div>
+        <div class="resalte-instalacion"><span>✔</span> INSTALACIÓN GRATIS</div>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">⭐</div>
+                <h3>Beneficios</h3>
+                <li>✔ + 100 Canales</li>
+                <li>✔ Soporte 24/7</li>
+            </div>
+            <div class="card">
+                <div class="card-icon">💳</div>
+                <h3>Tarjetas</h3>
+                <li>$13,10 (Mes 1-6)</li>
+                <li>$23,81 (Mes 7+)</li>
+            </div>
+            <div class="card">
+                <div class="card-icon">💵</div>
+                <h3>OTRAS FORMAS DE PAGO</h3>
+                <li>$16,67 (Mes 1-3)</li>
+                <li>$23,81 (Mes 4+)</li>
+            </div>
+        </div>
+        <button class="btn-lo-quiero" onclick="pedirPlan('Plan Advance 400 Megas')">¡LO QUIERO!</button>
+        <span class="restricciones">*Aplican restricciones</span>
+    </div>
+
+    <div class="plan-card">
+        <div class="price-circle">$15,90 <span>POR 6 MESES</span><span>+imp</span></div>
+        <p class="plan-title">Plan ELITE</p>
+        <h2 class="speed">800 MEGAS</h2>
+        <div class="highlight">INCLUYE ZAPPING + 50 CANALES</div>
+        <div class="resalte-instalacion"><span>✔</span> INSTALACIÓN GRATIS</div>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">⭐</div>
+                <h3>Beneficios</h3>
+                <li>✔ +50 Canales</li>
+                <li>✔ Soporte 24/7</li>
+            </div>
+            <div class="card">
+                <div class="card-icon">💳</div>
+                <h3>Tarjetas</h3>
+                <li>$15,90 (Mes 1-6)</li>
+                <li>$28,90 (Mes 7+)</li>
+            </div>
+            <div class="card">
+                <div class="card-icon">💵</div>
+                <h3>OTRAS FORMAS DE PAGO</h3>
+                <li>$20,23 (Mes 1-3)</li>
+                <li>$28,90 (Mes 4+)</li>
+            </div>
+        </div>
+        <button class="btn-lo-quiero" onclick="pedirPlan('Plan Elite 800 Megas')">¡LO QUIERO!</button>
+        <span class="restricciones">*Aplican restricciones</span>
+    </div>
+
+    <div class="plan-card">
+        <div class="price-circle">$20,00 <span>POR 6 MESES</span><span>+imp</span></div>
+        <p class="plan-title">Plan SUPREME</p>
+        <h2 class="speed">1.000 MEGAS</h2>
+        <div class="essential-card">🚀 ALTA VELOCIDAD sin interrupciones</div>
+        <div class="highlight">INCLUYE ZAPPING + 100 CANALES</div>
+        <div class="resalte-instalacion"><span>✔</span> INSTALACIÓN GRATIS</div>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">⭐</div>
+                <h3>Beneficios</h3>
+                <li>✔ Router adicional gratis</li>
+                <li>✔ ZAPPING +100 Canales</li>
+            </div>
+            <div class="card">
+                <div class="card-icon">💳</div>
+                <h3>Tarjetas</h3>
+                <li>$20,00 (Mes 1-6)</li>
+                <li>$36,37 (Mes 7+)</li>
+            </div>
+            <div class="card">
+                <div class="card-icon">💵</div>
+                <h3>OTRAS FORMAS DE PAGO</h3>
+                <li>$25,46 (Mes 1-3)</li>
+                <li>$36,37 (Mes 4+)</li>
+            </div>
+        </div>
+        <button class="btn-lo-quiero" onclick="pedirPlan('Plan Supreme 1000 Megas')">¡LO QUIERO!</button>
+        <span class="restricciones">*Aplican restricciones</span>
+    </div>
+
+</div>
+
+<div class="form-container">
+  <h2>¡Te asesoramos gratis!</h2>
+  <div class="form-group">
+    <label>Nombre Completo</label>
+    <input type="text" id="nombre" placeholder="Ej. Juan Pérez">
+  </div>
+  <div class="form-group">
+    <label>Ciudad y Barrio</label>
+    <input type="text" id="ubicacion" placeholder="Ej. Quito, La Floresta">
+  </div>
+  <div class="form-group">
+    <label>Número Telefónico</label>
+    <input type="tel" id="telefono" placeholder="0987654321">
+  </div>
+  <button class="btn-enviar" onclick="enviarWhatsApp()">SOLICITAR ASESORÍA</button>
+</div>
+
+<a class="whatsapp-float" href="https://wa.me/593983196298" target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="35">
+</a>
+
+<script>
+  const miNumero = "593983196298"; 
+
+  function pedirPlan(plan) {
+    const msg = "Hola, me gustaría recibir información sobre los planes de Xtrim. " + plan;
+    window.open("https://wa.me/" + miNumero + "?text=" + encodeURIComponent(msg), '_blank');
+  }
+
+  function enviarWhatsApp() {
+    const nom = document.getElementById('nombre').value;
+    const ubi = document.getElementById('ubicacion').value;
+    const tel = document.getElementById('telefono').value;
+
+    if(!nom || !ubi || !tel) { alert("Por favor completa los campos"); return; }
+
+    const msgForm = "Hola Xtrim! 👋%0A" +
+                    "Solicito asesoría personalizada:%0A%0A" +
+                    "👤 *Nombre:* " + nom + "%0A" +
+                    "📍 *Ubicación:* " + ubi + "%0A" +
+                    "📞 *Teléfono:* " + tel;
+
+    window.open("https://wa.me/" + miNumero + "?text=" + msgForm, '_blank');
+  }
+
+  let index = 0;
+  const images = document.querySelectorAll(".banner-img");
+  setInterval(() => {
+    images[index].classList.remove("active");
+    index = (index + 1) % images.length;
+    images[index].classList.add("active");
+  }, 3500);
+</script>
+
+</body>
+</html>
